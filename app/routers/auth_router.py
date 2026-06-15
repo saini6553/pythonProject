@@ -85,10 +85,8 @@ def login_user(
     db: Session = Depends(get_db)
 ):
 
-    db_user = get_user_by_email(
-        db,
-        user.email
-    )
+    # 1. Get user from DB
+    db_user = get_user_by_email(db, user.email)
 
     if not db_user:
         raise HTTPException(
@@ -96,19 +94,19 @@ def login_user(
             detail="Invalid email or password"
         )
 
-    if not verify_password(
-        user.password,
-        db_user.password
-    ):
+    # 2. Verify password
+    if not verify_password(user.password, db_user.password):
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password"
         )
 
+    # 3. Create JWT token (USE DB USER HERE)
     token = create_access_token(
         {
             "sub": db_user.email,
-            "role": db_user.role
+            "role": db_user.role,
+            "user_id": db_user.id   # ✅ FIXED HERE
         }
     )
 

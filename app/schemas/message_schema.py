@@ -1,7 +1,7 @@
 from pydantic import BaseModel
+from typing import Optional
 
 
 class MessageCreate(BaseModel):
     content: str
-    role: str
-    conversation_id: int
+    conversation_id: Optional[int] = None

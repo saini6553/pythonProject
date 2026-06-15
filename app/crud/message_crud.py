@@ -19,11 +19,21 @@ def create_message(
 
     return message
 
+def create_ai_message(db, content, conversation_id):
+    message = Message(
+        content=content,
+        role="assistant",
+        conversation_id=conversation_id
+    )
 
-def get_messages(
-    db,
-    conversation_id
-):
+    db.add(message)
+    db.commit()
+    db.refresh(message)
+
+    return message
+
+
+def get_messages(db, conversation_id):
     return db.query(Message).filter(
         Message.conversation_id == conversation_id
-    ).all()
+    ).order_by(Message.id.asc()).all()

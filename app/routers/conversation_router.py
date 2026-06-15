@@ -25,3 +25,5 @@ def fetch_conversations(
     current_user=Depends(get_current_user)
 ):
     return get_conversations(db, current_user.id)
+
+
